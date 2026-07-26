@@ -1,0 +1,2 @@
+# shitcoin-shorting
+
