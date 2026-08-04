@@ -99,15 +99,21 @@ def start_scheduler():
     last_trigger_date = None
     last_close_trigger_date = None
     
+    spinner_chars = ["|", "/", "-", "\\"]
+    spinner_idx = 0
+    
     while True:
         try:
             now = datetime.datetime.now(datetime.timezone.utc)
             current_time_str = now.strftime("%H:%M")
             current_date = now.date()
             
-            # Print current time status in-place every 30 seconds to show it's alive
-            if now.second % 30 == 0:
-                print(f"⏳ [Monitoreando] Hora UTC actual: {now.strftime('%H:%M:%S')} | Escaneo: {config.SCAN_TIME_UTC} UTC | Cierre: {config.CLOSE_TIME_UTC} UTC", end="\r")
+            # Show a dynamic spinner in-place if running in a TTY terminal
+            if sys.stdout.isatty():
+                spinner = spinner_chars[spinner_idx % 4]
+                spinner_idx += 1
+                sys.stdout.write(f"\r🤖 Bot activo {spinner} | Escaneo: {config.SCAN_TIME_UTC} UTC | Cierre: {config.CLOSE_TIME_UTC} UTC")
+                sys.stdout.flush()
             
             # 1. Check if it matches scan target time and hasn't triggered today yet
             if current_time_str == config.SCAN_TIME_UTC and current_date != last_trigger_date:

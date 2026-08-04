@@ -35,6 +35,9 @@ class GoldenStrategyScanner:
         symbols = []
         for s in info_data['symbols']:
             if s['status'] == 'TRADING' and s['symbol'].endswith('USDT'):
+                # Exclude stock tokens / TradFi perpetuals (like META, QCOM, etc.)
+                if s.get('underlyingType') == 'EQUITY' or s.get('contractType') == 'TRADIFI_PERPETUAL':
+                    continue
                 base_asset = s['symbol'].replace('USDT', '')
                 if base_asset not in self.excluded_coins:
                     symbols.append(s['symbol'])
