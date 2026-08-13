@@ -74,6 +74,14 @@ class GoldenStrategyScanner:
                     
                 df = pd.DataFrame(data)
                 
+                # Filtro direccional (solo velas verdes o retorno diario neto positivo)
+                today_open = df.iloc[-1]['open']
+                today_close = df.iloc[-1]['close']
+                yesterday_close = df.iloc[-2]['close']
+                is_up = (today_close > today_open) or (today_close > yesterday_close)
+                if not is_up:
+                    return None
+                
                 # Split historical and today
                 df_hist = df.iloc[:-1]
                 df_hist_baseline = df_hist.iloc[-self.baseline_days:]
@@ -168,6 +176,14 @@ class GoldenStrategyScanner:
                     })
                     
                 df = pd.DataFrame(data)
+                
+                # Filtro direccional (solo velas verdes o retorno diario neto positivo)
+                today_open = df.iloc[-1]['open']
+                today_close = df.iloc[-1]['close']
+                yesterday_close = df.iloc[-2]['close']
+                is_up = (today_close > today_open) or (today_close > yesterday_close)
+                if not is_up:
+                    return None
                 
                 # Split historical and today
                 df_hist = df.iloc[:-1]
